@@ -1,0 +1,24 @@
+
+@use "@angular/material" as mat;
+
+:root { --header-h: 56px; }
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+
+/* Minimal, v18-safe theme: ONLY primary. */
+$light-theme: mat.define-theme((
+  color: ( theme-type: light, primary: mat.$cyan-palette ),
+  density: ( scale: 0 )
+));
+$dark-theme: mat.define-theme((
+  color: ( theme-type: dark, primary: mat.$cyan-palette ),
+  density: ( scale: 0 )
+));
+
+:root[data-theme="light"] { @include mat.all-component-themes($light-theme); background:#f6f7f9; color:#111; }
+:root[data-theme="dark"]  { @include mat.all-component-themes($dark-theme);  background:#0b0b0b; color:#e5e7eb; }
+
+.container { padding: 16px; }
+.page-title { margin: 0 0 12px; font-weight: 600; }
+.table-actions { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+.fill { flex:1 1 auto; }
